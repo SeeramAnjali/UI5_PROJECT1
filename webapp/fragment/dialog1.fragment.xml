@@ -1,0 +1,27 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        title="Address Details"
+        contentWidth="400px">
+
+        <content>
+            <VBox class="sapUiSmallMargin">
+
+                <Text text="{emp>/address/street}"/>
+                <Text text="{emp>/address/city}"/>
+                <Text text="{emp>/address/state}"/>
+                <Text text="{emp>/address/country}"/>
+                <Text text="{emp>/address/postalCode}"/>
+
+            </VBox>
+        </content>
+
+        <endButton>
+            <Button text="Close" press="onCloseAddress"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

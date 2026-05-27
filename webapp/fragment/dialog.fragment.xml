@@ -1,0 +1,48 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form">
+
+    <Dialog title="Project Details" contentWidth="650px">
+
+        <content>
+
+            <HBox justifyContent="SpaceBetween" class="sapUiSmallMargin">
+                <Text text="Edit Mode"/>
+                <Switch state="{ui>/editProject}" change="onToggleProjectEdit"/>
+            </HBox>
+
+            <f:SimpleForm
+                layout="ResponsiveGridLayout"
+                editable="{ui>/editProject}"
+                class="sapUiSmallMargin">
+
+                <Label text="Project Name"/>
+                <Input value="{emp>name}" editable="{ui>/editProject}"/>
+
+                <Label text="Status"/>
+                <Input value="{emp>status}" editable="{ui>/editProject}"/>
+
+                <Label text="Budget"/>
+                <Input value="{emp>budget}" editable="{ui>/editProject}"/>
+
+                <Label text="Team Members"/>
+                <Input value="{emp>team/members}" editable="{ui>/editProject}"/>
+
+                <Label text="Skills Used"/>
+                <Input
+                    value="{emp>skillsText}"
+                    editable="{ui>/editProject}"
+                    liveChange="onSkillsChange"/>
+
+            </f:SimpleForm>
+
+        </content>
+
+        <endButton>
+            <Button text="Close" press="onCloseProject"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

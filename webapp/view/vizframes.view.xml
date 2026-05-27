@@ -1,0 +1,232 @@
+<mvc:View
+    controllerName="com.mt.fiori.jsondata.controller.vizframes"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+    displayBlock="true">
+
+<Page title="Student Analytics Dashboard">
+
+<content>
+<VBox class="sapUiMediumMargin">
+
+<!--  FILTER BAR -->
+<HBox alignItems="Center" class="sapUiSmallMarginBottom">
+
+    <Label text="Course:" class="sapUiSmallMarginEnd"/>
+
+    <Select width="200px"
+        selectedKey="{model>/selectedCourse}"
+        items="{model>/courses}"
+        change="onFilterChange">
+        <core:Item key="{model>key}" text="{model>text}"/>
+    </Select>
+
+    <Select width="200px"
+        class="sapUiSmallMarginBegin"
+        selectedKey="{model>/selectedResult}"
+        items="{model>/results}"
+        change="onFilterChange">
+        <core:Item key="{model>key}" text="{model>text}"/>
+    </Select>
+
+    <Button text="Reset"
+        class="sapUiSmallMarginBegin"
+        icon="sap-icon://reset"
+        press="onReset"/>
+
+</HBox>
+
+<!--  ROW 1 -->
+<HBox justifyContent="SpaceBetween">
+
+<!-- Course Count -->
+<VBox width="49%" class="sapUiSmallMarginEnd">
+    <Title text="Course Wise Student Count" level="H4"/>
+
+    <viz:VizFrame id="courseChart" width="100%" height="300px" vizType="column">
+        <viz:dataset>
+            <viz.data:FlattenedDataset data="{model>/courseChart}">
+                <viz.data:dimensions>
+                    <viz.data:DimensionDefinition name="Category" value="{model>Category}"/>
+                </viz.data:dimensions>
+                <viz.data:measures>
+                    <viz.data:MeasureDefinition name="Count" value="{model>Count}"/>
+                </viz.data:measures>
+            </viz.data:FlattenedDataset>
+        </viz:dataset>
+
+        <viz:feeds>
+            <viz.feeds:FeedItem uid="valueAxis" values="Count" type="Measure"/>
+            <viz.feeds:FeedItem uid="categoryAxis" values="Category" type="Dimension"/>
+            
+        <viz.feeds:FeedItem 
+            uid="color" 
+            type="Dimension" 
+            values="Category"/>
+
+        </viz:feeds>
+    </viz:VizFrame>
+</VBox>
+
+<!-- Result -->
+<VBox width="49%">
+    <Title text="Result Count" level="H4"/>
+
+    <viz:VizFrame id="resultChart" width="100%" height="300px" vizType="pie">
+        <viz:dataset>
+            <viz.data:FlattenedDataset data="{model>/resultChart}">
+                <viz.data:dimensions>
+                    <viz.data:DimensionDefinition name="Result" value="{model>Result}"/>
+                </viz.data:dimensions>
+                <viz.data:measures>
+                    <viz.data:MeasureDefinition name="Count" value="{model>Count}"/>
+                </viz.data:measures>
+            </viz.data:FlattenedDataset>
+        </viz:dataset>
+
+        <viz:feeds>
+            <viz.feeds:FeedItem uid="size" values="Count" type="Measure"/>
+            <viz.feeds:FeedItem uid="color" values="Result" type="Dimension"/>
+        </viz:feeds>
+    </viz:VizFrame>
+</VBox>
+
+</HBox>
+
+<!-- 🔴 ROW 2 -->
+<VBox class="sapUiMediumMarginTop">
+
+    <Title text="Monthly Fee Collection" level="H4"/>
+
+    <viz:VizFrame id="feeChart" width="100%" height="300px" vizType="line">
+        <viz:dataset>
+            <viz.data:FlattenedDataset data="{model>/feeChart}">
+                <viz.data:dimensions>
+                    <viz.data:DimensionDefinition name="Month" value="{model>Month}"/>
+                </viz.data:dimensions>
+                <viz.data:measures>
+                    <viz.data:MeasureDefinition name="Fees" value="{model>Fees}"/>
+                </viz.data:measures>
+            </viz.data:FlattenedDataset>
+        </viz:dataset>
+
+        <viz:feeds>
+            <viz.feeds:FeedItem uid="valueAxis" values="Fees" type="Measure"/>
+            <viz.feeds:FeedItem uid="categoryAxis" values="Month" type="Dimension"/>
+        </viz:feeds>
+    </viz:VizFrame>
+
+</VBox>
+
+<!-- 🔴 ROW 3 -->
+<HBox justifyContent="SpaceBetween" class="sapUiMediumMarginTop">
+
+<!-- Average Marks -->
+<VBox width="49%" class="sapUiSmallMarginEnd">
+    <Title text="Average Marks" level="H4"/>
+
+    <viz:VizFrame id="avgMarksChart" width="100%" height="300px" vizType="bar">
+        <viz:dataset>
+            <viz.data:FlattenedDataset data="{model>/avgMarks}">
+                <viz.data:dimensions>
+                    <viz.data:DimensionDefinition name="Category" value="{model>Category}"/>
+                </viz.data:dimensions>
+                <viz.data:measures>
+                    <viz.data:MeasureDefinition name="Marks" value="{model>Marks}"/>
+                </viz.data:measures>
+            </viz.data:FlattenedDataset>
+        </viz:dataset>
+
+        <viz:feeds>
+            <viz.feeds:FeedItem uid="valueAxis" values="Marks" type="Measure"/>
+            <viz.feeds:FeedItem uid="categoryAxis" values="Category" type="Dimension"/>
+        </viz:feeds>
+    </viz:VizFrame>
+</VBox>
+
+<!-- Enrollment -->
+<VBox width="49%">
+    <Title text="Enrollment" level="H4"/>
+
+    <viz:VizFrame id="enrollmentChart" width="100%" height="300px" vizType="donut">
+        <viz:dataset>
+            <viz.data:FlattenedDataset data="{model>/enrollment}">
+                <viz.data:dimensions>
+                    <viz.data:DimensionDefinition name="Month" value="{model>Month}"/>
+                </viz.data:dimensions>
+                <viz.data:measures>
+                    <viz.data:MeasureDefinition name="Count" value="{model>Count}"/>
+                </viz.data:measures>
+            </viz.data:FlattenedDataset>
+        </viz:dataset>
+
+        <viz:feeds>
+            <viz.feeds:FeedItem uid="size" values="Count" type="Measure"/>
+            <viz.feeds:FeedItem uid="color" values="Month" type="Dimension"/>
+        </viz:feeds>
+    </viz:VizFrame>
+</VBox>
+
+</HBox>
+
+<!-- 🔴 NEW ROW (ADVANCED ANALYTICS) -->
+<HBox justifyContent="SpaceBetween" class="sapUiMediumMarginTop">
+
+<!-- Attendance -->
+<VBox width="49%" class="sapUiSmallMarginEnd">
+    <Title text="Attendance Average" level="H4"/>
+
+    <viz:VizFrame id="attendanceChart" width="100%" height="300px" vizType="column">
+        <viz:dataset>
+            <viz.data:FlattenedDataset data="{model>/attendanceChart}">
+                <viz.data:dimensions>
+                    <viz.data:DimensionDefinition name="Course" value="{model>Course}"/>
+                </viz.data:dimensions>
+                <viz.data:measures>
+                    <viz.data:MeasureDefinition name="Attendance" value="{model>Attendance}"/>
+                </viz.data:measures>
+            </viz.data:FlattenedDataset>
+        </viz:dataset>
+
+        <viz:feeds>
+            <viz.feeds:FeedItem uid="valueAxis" values="Attendance" type="Measure"/>
+            <viz.feeds:FeedItem uid="categoryAxis" values="Course" type="Dimension"/>
+        </viz:feeds>
+    </viz:VizFrame>
+</VBox>
+
+<!-- Marks Distribution -->
+<VBox width="49%">
+    <Title text="Marks Distribution" level="H4"/>
+
+    <viz:VizFrame id="stackChart" width="100%" height="300px" vizType="stacked_column">
+        <viz:dataset>
+            <viz.data:FlattenedDataset data="{model>/marksDist}">
+                <viz.data:dimensions>
+                    <viz.data:DimensionDefinition name="Course" value="{model>Course}"/>
+                    <viz.data:DimensionDefinition name="Range" value="{model>Range}"/>
+                </viz.data:dimensions>
+                <viz.data:measures>
+                    <viz.data:MeasureDefinition name="Count" value="{model>Count}"/>
+                </viz.data:measures>
+            </viz.data:FlattenedDataset>
+        </viz:dataset>
+
+        <viz:feeds>
+            <viz.feeds:FeedItem uid="valueAxis" values="Count" type="Measure"/>
+            <viz.feeds:FeedItem uid="categoryAxis" values="Course" type="Dimension"/>
+            <viz.feeds:FeedItem uid="color" values="Range" type="Dimension"/>
+        </viz:feeds>
+    </viz:VizFrame>
+</VBox>
+
+</HBox>
+
+</VBox>
+</content>
+</Page>
+</mvc:View>

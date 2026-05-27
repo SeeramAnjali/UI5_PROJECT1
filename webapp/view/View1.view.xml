@@ -1,0 +1,97 @@
+<mvc:View
+    controllerName="com.mt.fiori.jsondata.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form">
+
+    <Page title="Employee Dashboard" class="sapUiResponsiveContentPadding">
+
+        <content>
+
+            <!-- EMPLOYEE HEADER -->
+            <HBox justifyContent="SpaceBetween" class="sapUiSmallMargin">
+
+                <Title text="Employee Details" level="H2"/>
+
+                <Switch
+                    state="{ui>/editEmployee}"
+                    change="onToggleEmployeeEdit"/>
+
+            </HBox>
+
+            <!-- EMPLOYEE FORM -->
+            <f:SimpleForm
+                layout="ResponsiveGridLayout"
+                editable="{ui>/editEmployee}"
+                class="sapUiSmallMargin">
+
+                <!-- BASIC DETAILS -->
+                <Label text="Name"/>
+                <Input value="{emp>/name}" editable="{ui>/editEmployee}"/>
+
+                <Label text="Email"/>
+                <Input value="{emp>/email}" editable="{ui>/editEmployee}"/>
+
+                <Label text="Age"/>
+                <Input value="{emp>/age}" editable="{ui>/editEmployee}"/>
+
+                <Label text="Rating"/>
+                <Input value="{emp>/rating}" editable="{ui>/editEmployee}"/>
+
+                <Label text="Address"/>
+                <Button text="View Address" press="onOpenAddress"/>
+
+              
+                <Label text="Projects"/>
+
+                <VBox width="100%">
+
+                    <Table
+                        items="{emp>/projects}"
+                        class="sapUiSmallMarginTop">
+
+                        <columns>
+                            <Column>
+                                <Text text="Project"/>
+                            </Column>
+
+                            <Column>
+                                <Text text="Status"/>
+                            </Column>
+
+                            <Column>
+                                <Text text="Action"/>
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+
+                                <cells>
+
+                                    <Text text="{emp>name}"/>
+
+                                    <ObjectStatus
+                                        text="{emp>status}"
+                                        state="{= ${emp>status} === 'Completed' ? 'Success' : 'Warning' }"/>
+
+                                    <Button
+                                        text="Project Details"
+                                        press="onProjectPress"/>
+
+                                </cells>
+
+                            </ColumnListItem>
+
+                        </items>
+
+                    </Table>
+
+                </VBox>
+
+            </f:SimpleForm>
+
+        </content>
+
+    </Page>
+</mvc:View>
